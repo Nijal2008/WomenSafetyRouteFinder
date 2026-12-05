@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety Route Finder</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-shield-heart"></i>
+            <h2>SafeRoute</h2>
+        </div>
+
+        <p class="tagline">Women Safety Navigation</p>
+
+        <nav>
+            <a href="#" class="nav-link active">
+                <i class="fa-solid fa-map-location-dot"></i>
+                Dashboard
+            </a>
+
+            <a href="#route-section" class="nav-link">
+                <i class="fa-solid fa-route"></i>
+                Find Safe Route
+            </a>
+
+            <a href="#facilities" class="nav-link">
+                <i class="fa-solid fa-hospital"></i>
+                Nearby Facilities
+            </a>
+
+            <a href="#safety-info" class="nav-link">
+                <i class="fa-solid fa-shield-halved"></i>
+                Safety Information
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-heart"></i>
+            <p>Your safety matters.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+            <div>
+                <h1>Women Safety Route Finder</h1>
+                <p>Find routes with safety information</p>
+            </div>
+
+            <button class="location-btn" id="locationBtn">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                My Location
+            </button>
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+            <h2>Welcome to SafeRoute</h2>
+            <p>
+                Choose your destination and explore routes with
+                safety-related information.
+            </p>
+        </section>
+
+
+        <!-- ROUTE SEARCH -->
+        <section class="route-card" id="route-section">
+
+            <h2>
+                <i class="fa-solid fa-route"></i>
+                Plan Your Journey
+            </h2>
+
+            <div class="input-group">
+                <label for="startLocation">Starting Location</label>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-circle-dot"></i>
+
+                    <input
+                        type="text"
+                        id="startLocation"
+                        placeholder="Enter starting location">
+                </div>
+            </div>
+
+
+            <div class="input-group">
+                <label for="destination">Destination</label>
+
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="Enter destination">
+                </div>
+            </div>
+
+
+            <div class="button-group">
+
+                <button class="primary-btn" id="findRouteBtn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Find Safe Route
+                </button>
+
+                <button class="secondary-btn" id="clearBtn">
+                    Clear
+                </button>
+
+            </div>
+
+            <p id="statusMessage" class="status-message" role="status">
+                Select your starting point and destination.
+            </p>
+
+        </section>
+
+
+        <!-- MAP SECTION -->
+        <section class="map-section">
+
+            <div class="section-heading">
+                <h2>
+                    <i class="fa-solid fa-map"></i>
+                    Navigation Map
+                </h2>
+
+                <span class="map-label">
+                    OpenStreetMap
+                </span>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="map-legend">
+
+                <span>
+                    <i class="legend-dot green"></i>
+                    Starting Point
+                </span>
+
+                <span>
+                    <i class="legend-dot red"></i>
+                    Destination
+                </span>
+
+                <span>
+                    <i class="legend-dot orange"></i>
+                    Safety Alert
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ROUTE RESULTS -->
+        <section class="results-section">
+
+            <h2>
+                <i class="fa-solid fa-list-check"></i>
+                Route Information
+            </h2>
+
+            <div class="result-grid">
+
+                <div class="result-card">
+                    <i class="fa-solid fa-route"></i>
+                    <h3>Distance</h3>
+                    <p id="distance">-- km</p>
+                </div>
+
+                <div class="result-card">
+                    <i class="fa-solid fa-clock"></i>
+                    <h3>Travel Time</h3>
+                    <p id="travelTime">-- min</p>
+                </div>
+
+                <div class="result-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Safety Status</h3>
+                    <p id="safetyStatus">Not evaluated</p>
+                </div>
+
+            </div>
+
+            <p class="result-note">
+                Route calculations and safety assessments will be
+                enabled after backend integration.
+            </p>
+
+        </section>
+
+
+        <!-- NEARBY FACILITIES -->
+        <section class="facilities-section" id="facilities">
+
+            <h2>
+                <i class="fa-solid fa-building-shield"></i>
+                Nearby Emergency Facilities
+            </h2>
+
+            <div class="facility-grid">
+
+                <div class="facility-card">
+                    <div class="facility-icon police">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </div>
+
+                    <div>
+                        <h3>Police Stations</h3>
+                        <p>Find nearby police stations</p>
+                    </div>
+
+                    <button class="facility-btn" data-facility="police">
+                        View
+                    </button>
+                </div>
+
+
+                <div class="facility-card">
+                    <div class="facility-icon hospital">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+
+                    <div>
+                        <h3>Hospitals</h3>
+                        <p>Find nearby hospitals</p>
+                    </div>
+
+                    <button class="facility-btn" data-facility="hospital">
+                        View
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAFETY INFORMATION -->
+        <section class="safety-section" id="safety-info">
+
+            <h2>
+                <i class="fa-solid fa-circle-info"></i>
+                Safety Information
+            </h2>
+
+            <div class="safety-message">
+                <i class="fa-solid fa-lightbulb"></i>
+
+                <p>
+                    Always prefer well-lit and populated roads.
+                    Share your journey details with trusted contacts
+                    and contact local emergency services if you need help.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 SafeRoute | Women Safety Route Finder</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Leaflet Map JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Custom JavaScript -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
